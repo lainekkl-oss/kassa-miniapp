@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Касса — Панель смены</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <div class="title">Панель смены</div>
+          <div id="user-subtitle" class="subtitle">Загрузка профиля...</div>
+        </div>
+        <button id="settings-btn" class="icon-btn" title="Настройки API" aria-label="Настройки">⚙️</button>
+      </div>
+
+      <div class="point-switcher" role="group" aria-label="Выбор точки">
+        <button class="point-btn" data-point="М">📍 Точка М</button>
+        <button class="point-btn" data-point="Д">📍 Точка Д</button>
+      </div>
+    </header>
+
+    <main id="menu-view" class="grid">
+      <button class="card" data-op="kassa_morning">
+        <span class="card-icon">☀️</span>
+        <span class="card-title">Касса Утро</span>
+        <span class="card-desc">Остаток на начало</span>
+      </button>
+
+      <button class="card" data-op="smena_morning">
+        <span class="card-icon">📈</span>
+        <span class="card-title">Смена Утро</span>
+        <span class="card-desc">Оборот утра</span>
+      </button>
+
+      <button class="card card-wide" data-op="kassa_evening">
+        <span class="card-icon">🌙</span>
+        <div class="card-text">
+          <span class="card-title">Касса Вечер</span>
+          <span class="card-desc">Закрытие смены: остаток, нал, безнал и фото</span>
+        </div>
+      </button>
+
+      <button class="card" data-op="rashod">
+        <span class="card-icon">💸</span>
+        <span class="card-title">Расход</span>
+        <span class="card-desc">Из кассы + чек</span>
+      </button>
+
+      <button class="card" data-op="cash_in">
+        <span class="card-icon">💵</span>
+        <span class="card-title">Внести в кассу</span>
+        <span class="card-desc">Пополнение</span>
+      </button>
+
+      <button class="card hidden" id="card-cash-out" data-op="cash_out">
+        <span class="card-icon">🏦</span>
+        <span class="card-title">Инкассация</span>
+        <span class="card-desc">Выемка средств</span>
+      </button>
+
+      <button class="card" data-op="remont">
+        <span class="card-icon">🛠</span>
+        <span class="card-title">Ремонт</span>
+        <span class="card-desc">Заявка + медиа</span>
+      </button>
+
+      <button class="card" data-op="rent">
+        <span class="card-icon">🏠</span>
+        <span class="card-title">Аренда</span>
+        <span class="card-desc">Оформление</span>
+      </button>
+
+      <button class="card" data-op="tips">
+        <span class="card-icon">💰</span>
+        <span class="card-title">Чаевые</span>
+        <span class="card-desc">Личные / общие</span>
+      </button>
+    </main>
+
+    <section id="form-view" class="form-view hidden">
+      <div class="form-header">
+        <button id="back-btn" class="back-btn">← Назад</button>
+        <h2 id="form-title" class="form-title">Операция</h2>
+      </div>
+      <form id="op-form" class="op-form" novalidate></form>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
