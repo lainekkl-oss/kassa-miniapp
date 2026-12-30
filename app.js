@@ -1,7 +1,7 @@
 // ==========================================
 // КОНФИГУРАЦИЯ MINI APP
 // ==========================================
-const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwhG939JDg2orcA10OgszYydgy2SwNj_CN7M6CQdY17KTyFvB3okgTU_pP10J5ZhYtR_A/exec";
+const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbyGMUFHmjDiczVbLtW-oWZbixfRh3qE-bdSaUrVMyVlnMhBmEOs5ajJk8WecjSGFaCKZA/exec";
 
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
