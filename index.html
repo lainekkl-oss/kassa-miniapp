@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Касса — Панель смены</title>
+  <title>Касса — Панель управления</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -12,7 +12,7 @@
     <header class="header">
       <div class="header-top">
         <div>
-          <div class="title">Панель смены</div>
+          <div class="title">Касса</div>
           <div id="user-subtitle" class="subtitle">Загрузка профиля...</div>
         </div>
         <button id="settings-btn" class="icon-btn" title="Настройки API" aria-label="Настройки">⚙️</button>
@@ -22,9 +22,17 @@
         <button class="point-btn" data-point="М">📍 Точка М</button>
         <button class="point-btn" data-point="Д">📍 Точка Д</button>
       </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="worker">Смена</button>
+        <button class="tab-btn" data-tab="live">Live-отчёты</button>
+        <button class="tab-btn hidden" id="tab-admin-btn" data-tab="admin">Управление</button>
+        <button class="tab-btn hidden" id="tab-owner-btn" data-tab="owner">Владелец</button>
+      </nav>
     </header>
 
-    <main id="menu-view" class="grid">
+    <!-- ВКЛАДКА: СМЕНА -->
+    <main id="tab-worker" class="tab-panel grid">
       <button class="card" data-op="kassa_morning">
         <span class="card-icon">☀️</span>
         <span class="card-title">Касса Утро</span>
@@ -82,6 +90,63 @@
       </button>
     </main>
 
+    <!-- ВКЛАДКА: LIVE ОТЧЁТЫ -->
+    <section id="tab-live" class="tab-panel hidden">
+      <div class="panel-actions">
+        <button id="refresh-live-btn" class="secondary-btn">🔄 Обновить из таблицы</button>
+      </div>
+      <div id="live-motivation-box" class="info-card">Загрузка мотивации...</div>
+      <div id="live-tips-box" class="info-card">Загрузка чаевых...</div>
+    </section>
+
+    <!-- ВКЛАДКА: УПРАВЛЕНИЕ (ДИРЕКТОР + ВЛАДЕЛЕЦ) -->
+    <section id="tab-admin" class="tab-panel hidden">
+      <div class="grid" style="margin-bottom: 12px;">
+        <button class="card" data-op="rashod_budget">
+          <span class="card-icon">👛</span>
+          <span class="card-title">Из бюджета</span>
+          <span class="card-desc">Новый расход</span>
+        </button>
+        <button class="card" data-op="invoice_create">
+          <span class="card-icon">📄</span>
+          <span class="card-title">Создать счёт</span>
+          <span class="card-desc">Поставщику</span>
+        </button>
+      </div>
+      <div id="invoices-box" class="info-card">Загрузка счетов...</div>
+    </section>
+
+    <!-- ВКЛАДКА: ВЛАДЕЛЕЦ -->
+    <section id="tab-owner" class="tab-panel hidden">
+      <div class="grid" style="margin-bottom: 12px;">
+        <button class="card card-wide" data-op="songs_add">
+          <span class="card-icon">🎵</span>
+          <div class="card-text">
+            <span class="card-title">Учёт песен</span>
+            <span class="card-desc">Зафиксировать количество за смену</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-header">
+          <span>📊 Статистика и прибыль</span>
+          <select id="stats-period" class="mini-select">
+            <option value="week_0">Текущая неделя</option>
+            <option value="week_1">Прошлая неделя</option>
+            <option value="week_2">2 недели назад</option>
+            <option value="month_0">Текущий месяц</option>
+            <option value="month_1">Прошлый месяц</option>
+            <option value="month_2">2 месяца назад</option>
+          </select>
+        </div>
+        <div id="owner-stats-box" style="margin-top: 10px;">Загрузка статистики...</div>
+      </div>
+
+      <div id="owner-repairs-box" class="info-card">Загрузка поломок...</div>
+    </section>
+
+    <!-- ФОРМА ОПЕРАЦИИ -->
     <section id="form-view" class="form-view hidden">
       <div class="form-header">
         <button id="back-btn" class="back-btn">← Назад</button>
